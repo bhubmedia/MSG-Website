@@ -1,0 +1,25 @@
+/*
+ * Meridian School: typography standard
+ * ------------------------------------
+ * ONE font family for the whole site: Inter.
+ *
+ * Size scale (Tailwind classes used on every page):
+ *   Page title (h1)            text-4xl  md:text-6xl  lg:text-7xl
+ *   Section title (h2)         text-3xl  md:text-4xl  lg:text-5xl
+ *   Sub-heading / card title   text-xl   md:text-2xl
+ *   Small card title (h4)      text-lg   md:text-xl
+ *   Lead paragraph             text-base md:text-lg
+ *   Body / card text           text-sm   md:text-base
+ *   Caption / label / eyebrow  text-xs   md:text-sm   (labels are uppercase, tracking-widest)
+ *   Buttons and button links   text-sm
+ * Long-form paragraphs without a size class use the browser default of 16px.
+ */
+:root { --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+
+html { font-family: var(--font-sans); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, button, input, select, textarea, optgroup { font-family: var(--font-sans); }
+h1, h2, h3, h4, h5, h6, p, li, a, span, label, th, td, blockquote, figcaption { font-family: inherit; }
+
+/* Retire the old serif and monospace accents: everything is Inter */
+.font-serif-accent, .font-serif, .font-mono { font-family: var(--font-sans) !important; }
+.font-mono { font-variant-numeric: tabular-nums; }

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meridian School - Redesign</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        
+        /* Base Styles & Custom Variables */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: rgba(244, 130, 67, 0.1); 
+        }
+        
+        .text-meridian-red { color: #c42329; }
+        .bg-meridian-red { background-color: #c42329; }
+        .border-meridian-red { border-color: #c42329; }
+        .hover-bg-meridian-red-dark:hover { background-color: #a31d22; }
+        
+        /* The custom light orange background for specific sections */
+        .bg-meridian-tint { background-color: rgba(244, 130, 67, 0.1); }
+        
+        /* Smooth reveal for card hover states */
+        .card-content-reveal { transform: translateY(20px); opacity: 0; transition: all 0.4s ease; }
+        .group:hover .card-content-reveal { transform: translateY(0); opacity: 1; }
+
+        /* Hide scrollbar for Carousel */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- NAVIGATION -->
+    <header class="absolute top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-white/20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <!-- Official Logo -->
+            <a href="#" class="flex items-center gap-3">
+                <img src="logo.png" alt="Meridian School Logo" class="h-14 object-contain" onerror="this.src='https://via.placeholder.com/200x60/c42329/ffffff?text=MERIDIAN+SCHOOL'">
+            </a>
+            <nav class="hidden lg:flex space-x-8 font-semibold text-sm tracking-wide text-gray-700">
+                <a href="#" class="hover:text-[#c42329] transition-colors">ABOUT US</a>
+                <a href="#" class="hover:text-[#c42329] transition-colors">ACADEMICS</a>
+                <a href="#" class="hover:text-[#c42329] transition-colors">BEYOND ACADEMICS</a>
+                <a href="#" class="hover:text-[#c42329] transition-colors">CAMPUS LIFE</a>
+                <a href="#" class="hover:text-[#c42329] transition-colors">ADMISSIONS</a>
+            </nav>
+            <a href="#" class="bg-meridian-red text-white px-8 py-3 rounded-sm font-bold text-sm tracking-wider hover-bg-meridian-red-dark transition-all shadow-lg hover:shadow-xl">
+                ENQUIRE NOW
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. MAIN IMAGE SECTION (HERO) -->
+    <section class="relative min-h-[85vh] py-32 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-black/90 to-black/40"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mt-16">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight tracking-tighter">
+                Connecting the Mind and Heart.<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#c42329] to-red-400">Shaping the Future.</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-10 max-w-3xl mx-auto font-light">
+                Empowering the next generation of global leaders through holistic education, state-of-the-art infrastructure, and a nurturing environment.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#" class="bg-meridian-red text-white px-8 py-4 rounded-sm font-bold text-sm tracking-wider hover-bg-meridian-red-dark transition-all shadow-lg">ADMISSIONS 2026-27</a>
+                <a href="#" class="bg-white text-gray-900 px-8 py-4 rounded-sm font-bold text-sm tracking-wider hover:bg-gray-100 transition-all shadow-lg">VIRTUAL TOUR</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. OUR HIGHLIGHTS -->
+    <div class="relative z-20 mt-12 mb-12 max-w-7xl mx-auto px-4 lg:px-8">
+        <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-8 lg:p-12 grid grid-cols-2 lg:grid-cols-4 gap-8 divide-x divide-gray-100">
+            <div class="text-center px-4">
+                <div class="text-5xl font-extrabold text-gray-900 mb-2">25<span class="text-meridian-red text-3xl">+</span></div>
+                <p class="text-sm font-bold text-gray-500 uppercase tracking-widest">Years of Excellence</p>
+            </div>
+            <div class="text-center px-4">
+                <div class="text-5xl font-extrabold text-gray-900 mb-2">100<span class="text-meridian-red text-3xl">%</span></div>
+                <p class="text-sm font-bold text-gray-500 uppercase tracking-widest">Smart Classrooms</p>
+            </div>
+            <div class="text-center px-4">
+                <div class="text-5xl font-extrabold text-gray-900 mb-2">15<span class="text-meridian-red text-3xl">+</span></div>
+                <p class="text-sm font-bold text-gray-500 uppercase tracking-widest">Co-Curricular Activities</p>
+            </div>
+            <div class="text-center px-4">
+                <div class="text-5xl font-extrabold text-gray-900 mb-2">Top<span class="text-meridian-red text-3xl"> 10</span></div>
+                <p class="text-sm font-bold text-gray-500 uppercase tracking-widest">Schools in Hyderabad</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. WELCOME TO MERIDIAN SCHOOL -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <span class="text-meridian-red font-bold tracking-widest uppercase text-sm mb-3 block">About Us</span>
+            <h2 class="text-4xl lg:text-5xl font-extrabold text-gray-900 mb-8">Welcome To MERIDIAN SCHOOL, HYDERABAD</h2>
+            <div class="max-w-4xl mx-auto text-lg text-gray-600 leading-relaxed space-y-6">
+                <p>
+                    Since its inception in 1995, Meridian has evolved from a humble beginning with 45 students into a thriving community of over 4,500 learners, setting benchmarks in academic brilliance and holistic development. Our philosophy champions a student-centric approach, focusing on nurturing creativity, critical thinking, and collaboration.
+                </p>
+                <p>
+                    The school provides an inclusive education and open environment for children to thrive and enhance their personalities. At Meridian we aim at holistic development of our students by catering to their emotional, social, intellectual, physical, health, cultural and spiritual spheres of development.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 4. REWARDS AND RECOGNITIONS -->
+    <section class="py-24 bg-meridian-tint">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-meridian-red font-bold tracking-widest uppercase text-sm mb-3 block">Achievements</span>
+                <h2 class="text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4">Rewards & Recognitions</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">A testament to our commitment to academic excellence and holistic development.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Banjara Hills Awards -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-red-50 hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-red-50 text-meridian-red rounded-full flex items-center justify-center text-xl mb-6">🏆</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-3">Banjara Hills</h3>
+                    <ul class="space-y-4 text-gray-600 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-meridian-red font-bold">•</span>
+                            <span>Jury's Choice Award for Best School in Telangana 2020</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-meridian-red font-bold">•</span>
+                            <span>Top Future 50 Schools 2019</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kukatpally Awards -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-red-50 hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-red-50 text-meridian-red rounded-full flex items-center justify-center text-xl mb-6">🏆</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-3">Kukatpally</h3>
+                    <ul class="space-y-4 text-gray-600 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-meridian-red font-bold">•</span>
+                            <span>100 Innovative school Award 2022 by Makebot</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-meridian-red font-bold">•</span>
+                            <span>K-12 WOW Award 'Best School In Co-Curricular Activities And Digital Learning' in 2024</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-meridian-red font-bold">•</span>
+                            <span>Certificate of Excellence - Outstanding Experiential Education Programme - 2023</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Madhapur Awards -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-red-50 hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-red-50 text-meridian-red rounded-full flex items-center justify-center text-xl mb-6">🏆</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-3">Madhapur</h3>
+                    <ul class="space-y-4 text-gray-600 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-meridian-red font-bold">•</span>
+                            <span>Academic Institution Awards by RAMS Business Analytics private Limited -2024-25</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-meridian-red font-bold">•</span>
+                            <span>Certificate of Excellence -21st Century skills showcase school -powered by STEMROBO -2024</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-meridian-red font-bold">•</span>
+                            <span>Centre of Excellence-Outstanding Pedagogical Approach in Teaching and Learning by The Educational Summit-2023</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. OUR BRANCHES -->
+    <section class="py-24 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-meridian-red font-bold tracking-widest uppercase text-sm mb-3 block">Our Network</span>
+                <h2 class="text-4xl lg:text-5xl font-extrabold mb-4">Explore Our Branches</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Consistent excellence across our premier campuses.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Branch Card: Banjara Hills -->
+                <a href="#" class="group relative overflow-hidden rounded-2xl aspect-[4/3] block">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h3 class="text-2xl font-bold mb-1">Banjara Hills</h3>
+                        <div class="card-content-reveal">
+                            <span class="text-meridian-red font-bold flex items-center gap-2 mt-2 text-sm">Discover Campus →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Branch Card: Madhapur -->
+                <a href="#" class="group relative overflow-hidden rounded-2xl aspect-[4/3] block">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h3 class="text-2xl font-bold mb-1">Madhapur</h3>
+                        <div class="card-content-reveal">
+                            <span class="text-meridian-red font-bold flex items-center gap-2 mt-2 text-sm">Discover Campus →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Branch Card: Kukatpally -->
+                <a href="#" class="group relative overflow-hidden rounded-2xl aspect-[4/3] block">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1524901548305-08eeddc35080?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h3 class="text-2xl font-bold mb-1">Kukatpally</h3>
+                        <div class="card-content-reveal">
+                            <span class="text-meridian-red font-bold flex items-center gap-2 mt-2 text-sm">Discover Campus →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Branch Card: Uppal -->
+                <a href="#" class="group relative overflow-hidden rounded-2xl aspect-[4/3] block">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h3 class="text-2xl font-bold mb-1">Uppal</h3>
+                        <div class="card-content-reveal">
+                            <span class="text-meridian-red font-bold flex items-center gap-2 mt-2 text-sm">Discover Campus →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Branch Card: Kompally -->
+                <a href="#" class="group relative overflow-hidden rounded-2xl aspect-[4/3] block">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h3 class="text-2xl font-bold mb-1">Kompally</h3>
+                        <div class="card-content-reveal">
+                            <span class="text-meridian-red font-bold flex items-center gap-2 mt-2 text-sm">Discover Campus →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Branch Card: Warangal -->
+                <a href="#" class="group relative overflow-hidden rounded-2xl aspect-[4/3] block">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h3 class="text-2xl font-bold mb-1">Warangal</h3>
+                        <div class="card-content-reveal">
+                            <span class="text-meridian-red font-bold flex items-center gap-2 mt-2 text-sm">Discover Campus →</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="bg-[#111827] text-white pt-20 pb-10 border-t-4 border-meridian-red">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                
+                <!-- Footer Col 1 -->
+                <div>
+                    <img src="https://www.meridianschool.in/wp-content/uploads/2021/11/logo.png" alt="Meridian Logo" class="h-12 object-contain mb-6 bg-white/10 p-2 rounded" onerror="this.style.display='none'">
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Empowering students to discover their passion, purpose, and potential in a globally connected world. Connecting the Mind and Heart.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-meridian-red transition-colors">FB</a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-meridian-red transition-colors">IG</a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-meridian-red transition-colors">IN</a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-meridian-red transition-colors">YT</a>
+                    </div>
+                </div>
+
+                <!-- Footer Col 2 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-red-400 transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-red-400 transition-colors">Mandatory Disclosures</a></li>
+                        <li><a href="#" class="hover:text-red-400 transition-colors">Admissions Process</a></li>
+                        <li><a href="#" class="hover:text-red-400 transition-colors">Fee Structure</a></li>
+                        <li><a href="#" class="hover:text-red-400 transition-colors">Careers at Meridian</a></li>
+                        <li><a href="#" class="hover:text-red-400 transition-colors">Alumni Network</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Col 3 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Academics</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-red-400 transition-colors">Pre-Primary</a></li>
+                        <li><a href="#" class="hover:text-red-400 transition-colors">Primary School</a></li>
+                        <li><a href="#" class="hover:text-red-400 transition-colors">Middle School</a></li>
+                        <li><a href="#" class="hover:text-red-400 transition-colors">Senior Secondary</a></li>
+                        <li><a href="#" class="hover:text-red-400 transition-colors">Beyond Academics</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Col 4 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white">Contact Us</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <span class="text-meridian-red text-lg">📍</span>
+                            <span>Banjara Hills, Madhapur, Kukatpally, Uppal, Kompally & Warangal</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="text-meridian-red text-lg">📞</span>
+                            <span>+91 40 2338 XXXXX</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="text-meridian-red text-lg">✉️</span>
+                            <span>info@meridianschool.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 Meridian Educational Society. All rights reserved.</p>
+                <div class="space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

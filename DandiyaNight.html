@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#c42329">
+    <link rel="icon" type="image/png" sizes="32x32" href="Images/favicon-32.png?v=2.0">
+    <link rel="apple-touch-icon" href="Images/apple-touch-icon.png?v=2.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register for Rangilo Raas - Dandiya Night at Meridian School, Kompally.">
+    <title>Rangilo Raas - Dandiya Night Registration | Meridian School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #fff5ef; 
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .sticky-contact {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg) translateY(50%);
+        }
+
+        .premium-shadow { box-shadow: 0 20px 40px -10px rgba(196, 35, 41, 0.15); }
+        .input-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); }
+    </style>
+    <style>
+        /* Touch-friendly targets in mobile menu and footer */
+        @media (max-width: 1023px) {
+            #mobile-menu a { padding-top: .6rem; padding-bottom: .6rem; }
+            footer a { padding-top: .45rem; padding-bottom: .45rem; }
+            footer li > a, footer li > span > a { display: inline-block; }
+        }
+    </style>    <link rel="stylesheet" href="css/typography.css?v=2.0">
+    <link rel="stylesheet" href="css/floating-contact.css?v=2.0">
+</head>
+<body class="relative min-h-screen pb-16">
+
+
+    <!-- BACKGROUND AMBIENT GLOW -->
+    <div class="fixed top-0 left-0 w-full h-full z-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-[#ee7d31]/20 rounded-full blur-3xl"></div>
+        <div class="absolute top-40 -left-40 w-[30rem] h-[30rem] bg-[#c42329]/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- MAIN FORM CONTAINER -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-8 md:pt-12">
+        
+        <!-- HEADER IMAGE BANNER -->
+        <div class="w-full rounded-3xl shadow-2xl mb-6 overflow-hidden border-[6px] border-white premium-shadow bg-white relative">
+            <img src="Images/Dandiya_bg.jpg?v=2.0" alt="Rangilo Raas Dandiya Night" class="w-full h-auto object-cover" loading="eager">
+        </div>
+
+        
+        <!-- DATE, TIME & VENUE INFO BAR -->
+        <div class="bg-white rounded-2xl p-5 shadow-lg mb-10 flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 text-sm md:text-base font-bold text-slate-700 border border-slate-100">
+            <div class="flex items-center gap-2">
+                <span class="text-[#c42329] text-xl">📅</span> Oct 9th, 2026
+            </div>
+            <div class="hidden md:block w-px h-8 bg-slate-200"></div>
+            <div class="flex items-center gap-2">
+                <span class="text-[#c42329] text-xl">⏰</span> 5:30 PM – 9:00 PM
+            </div>
+            <div class="hidden md:block w-px h-8 bg-slate-200"></div>
+            <div class="flex items-center gap-2 text-center">
+                <span class="text-[#c42329] text-xl">📍</span> Meridian School Ground, Kompally
+            </div>
+        </div>
+        <!-- FORM BOX -->
+        <div class="bg-white rounded-3xl p-6 sm:p-12 shadow-2xl border border-slate-100 relative overflow-hidden" id="form-container">
+            
+            <!-- Progress Bar -->
+            <div class="flex items-center justify-between mb-12 relative px-4 md:px-8" id="progress-container">
+                <div class="absolute left-8 right-8 top-1/2 transform -translate-y-1/2 h-1.5 bg-slate-100 -z-10 rounded-full"></div>
+                <div id="progress-bar" class="absolute left-8 top-1/2 transform -translate-y-1/2 w-[50%] h-1.5 bg-[#c42329] -z-10 rounded-full transition-all duration-700 ease-in-out"></div>
+                
+                <div class="flex flex-col items-center">
+                    <div id="step1-indicator" class="w-12 h-12 rounded-full bg-[#c42329] text-white flex items-center justify-center font-bold text-lg shadow-md transition-colors duration-500">1</div>
+                    <span class="text-xs md:text-xs font-bold text-slate-700 mt-2 uppercase tracking-widest">Details</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div id="step2-indicator" class="w-12 h-12 rounded-full bg-white border-4 border-slate-100 text-slate-400 flex items-center justify-center font-bold text-lg transition-colors duration-500">2</div>
+                    <span class="text-xs md:text-xs font-bold text-slate-400 mt-2 uppercase tracking-widest">Payment</span>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- STEP 1: ATTENDEE DETAILS & TICKETS         -->
+            <!-- ========================================== -->
+            <div id="step1">
+                <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-8 flex items-center gap-3 border-b border-slate-100 pb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#c42329]"></span> Attendee Information
+                </h2>
+                <form id="detailsForm" onsubmit="event.preventDefault(); handleStep1Submit();">
+                    
+                    <div class="space-y-6 mb-12">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-extrabold text-slate-800 mb-2 uppercase tracking-wide">Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="fullName" required class="w-full px-5 py-4 rounded-xl border-2 border-slate-200 focus:border-[#c42329] focus:ring-4 focus:ring-[#c42329]/10 outline-none transition-all bg-white text-base text-slate-800 input-shadow font-medium" placeholder="Enter your full name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-extrabold text-slate-800 mb-2 uppercase tracking-wide">Mobile Number <span class="text-red-500">*</span></label>
+                                <input type="tel" id="mobile" required class="w-full px-5 py-4 rounded-xl border-2 border-slate-200 focus:border-[#c42329] focus:ring-4 focus:ring-[#c42329]/10 outline-none transition-all bg-white text-base text-slate-800 input-shadow font-medium" placeholder="10-digit mobile number" pattern="[0-9]{10}">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-extrabold text-slate-800 mb-2 uppercase tracking-wide">Email Address <span class="text-red-500">*</span></label>
+                                <input type="email" id="email" required class="w-full px-5 py-4 rounded-xl border-2 border-slate-200 focus:border-[#c42329] focus:ring-4 focus:ring-[#c42329]/10 outline-none transition-all bg-white text-base text-slate-800 input-shadow font-medium" placeholder="email@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-extrabold text-slate-800 mb-2 uppercase tracking-wide">Student Name/Grade <span class="text-slate-400 font-normal normal-case">(Optional)</span></label>
+                                <input type="text" id="studentDetails" class="w-full px-5 py-4 rounded-xl border-2 border-slate-200 focus:border-[#c42329] focus:ring-4 focus:ring-[#c42329]/10 outline-none transition-all bg-white text-base text-slate-800 input-shadow font-medium" placeholder="E.g., Aryan - Grade 6">
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-8 border-b border-slate-100 pb-4 flex items-center gap-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#ee7d31]"></span> Select Your Passes
+                    </h2>
+                    
+                    <div class="space-y-5 mb-10">
+                        <!-- Singles -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between p-5 md:p-6 rounded-2xl border-2 border-slate-100 hover:border-[#ee7d31]/50 transition-colors bg-slate-50 hover:bg-[#fff5ef]/50 shadow-sm gap-4">
+                            <div>
+                                <h4 class="font-black text-slate-900 text-lg md:text-xl tracking-tight">Single Pass</h4>
+                                <p class="text-sm md:text-base text-slate-500 font-medium mt-1">For one person</p>
+                            </div>
+                            <div class="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto">
+                                <span class="font-extrabold text-2xl text-[#c42329]">₹299</span>
+                                <div class="flex items-center gap-4 bg-white px-2 py-2 rounded-xl border border-slate-200 shadow-sm">
+                                    <button type="button" class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center font-bold text-xl text-slate-600 hover:bg-[#c42329] hover:text-white transition-colors" onclick="updateCount('single', -1)">-</button>
+                                    <span id="count-single" class="font-black text-xl w-6 text-center text-slate-900">0</span>
+                                    <button type="button" class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center font-bold text-xl text-slate-600 hover:bg-[#c42329] hover:text-white transition-colors" onclick="updateCount('single', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Couples -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between p-5 md:p-6 rounded-2xl border-2 border-slate-100 hover:border-[#ee7d31]/50 transition-colors bg-slate-50 hover:bg-[#fff5ef]/50 shadow-sm gap-4">
+                            <div>
+                                <h4 class="font-black text-slate-900 text-lg md:text-xl tracking-tight">Couple Pass</h4>
+                                <p class="text-sm md:text-base text-slate-500 font-medium mt-1">For two people</p>
+                            </div>
+                            <div class="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto">
+                                <span class="font-extrabold text-2xl text-[#c42329]">₹499</span>
+                                <div class="flex items-center gap-4 bg-white px-2 py-2 rounded-xl border border-slate-200 shadow-sm">
+                                    <button type="button" class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center font-bold text-xl text-slate-600 hover:bg-[#c42329] hover:text-white transition-colors" onclick="updateCount('couple', -1)">-</button>
+                                    <span id="count-couple" class="font-black text-xl w-6 text-center text-slate-900">0</span>
+                                    <button type="button" class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center font-bold text-xl text-slate-600 hover:bg-[#c42329] hover:text-white transition-colors" onclick="updateCount('couple', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kids (Free) -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between p-5 md:p-6 rounded-2xl border-2 border-slate-100 hover:border-emerald-200 transition-colors bg-slate-50 hover:bg-emerald-50/50 shadow-sm gap-4">
+                            <div>
+                                <h4 class="font-black text-slate-900 text-lg md:text-xl tracking-tight">Kids Pass</h4>
+                                <p class="text-sm md:text-base text-slate-500 font-medium mt-1">Below 10 Years</p>
+                            </div>
+                            <div class="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto">
+                                <span class="font-extrabold text-xl text-emerald-600 uppercase tracking-widest bg-emerald-100 px-3 py-1 rounded-md">Free</span>
+                                <div class="flex items-center gap-4 bg-white px-2 py-2 rounded-xl border border-slate-200 shadow-sm">
+                                    <button type="button" class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center font-bold text-xl text-slate-600 hover:bg-emerald-600 hover:text-white transition-colors" onclick="updateCount('kid', -1)">-</button>
+                                    <span id="count-kid" class="font-black text-xl w-6 text-center text-slate-900">0</span>
+                                    <button type="button" class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center font-bold text-xl text-slate-600 hover:bg-emerald-600 hover:text-white transition-colors" onclick="updateCount('kid', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="error-msg" class="hidden items-center justify-center gap-2 bg-red-50 border border-red-200 text-red-600 px-4 py-4 rounded-xl mb-6 shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        <span class="font-bold text-sm">Please select at least one pass to continue.</span>
+                    </div>
+
+                    <button type="submit" id="step1SubmitBtn" class="w-full bg-[#0f172a] text-white py-5 rounded-2xl font-black text-lg md:text-xl hover:bg-[#c42329] transition-all duration-300 shadow-xl hover:shadow-2xl uppercase tracking-widest mt-4">
+                        Proceed &rarr;
+                    </button>
+                </form>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- STEP 2: SUMMARY, PAYMENT & REF INPUT       -->
+            <!-- ========================================== -->
+            <div id="step2" class="hidden">
+                <button onclick="goToStep1()" class="text-sm font-bold text-slate-500 hover:text-[#c42329] flex items-center gap-2 mb-8 transition-colors bg-slate-50 px-5 py-2.5 rounded-lg border border-slate-200 w-max">
+                    &larr; Back to Details
+                </button>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                    <!-- Left: Booking Summary -->
+                    <div class="bg-slate-50 p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm h-fit">
+                        <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-6 uppercase tracking-wider border-b border-slate-200 pb-4">Booking Summary</h2>
+                        
+                        <div class="mb-6 bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                            <p class="text-xs md:text-sm text-slate-400 mb-1 uppercase tracking-widest font-bold">Registered Name</p>
+                            <p id="summary-name" class="font-bold text-slate-900 text-base md:text-lg"></p>
+                        </div>
+
+                        <div id="summary-tickets" class="space-y-4 mb-6 border-b border-slate-200 pb-6 text-sm md:text-base">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div class="flex justify-between items-end pt-2 bg-[#fff5ef] p-5 rounded-xl border border-[#ee7d31]/20">
+                            <span class="text-slate-800 font-bold uppercase tracking-widest text-sm">Total Pay</span>
+                            <span class="text-3xl md:text-4xl font-black text-[#c42329]">₹<span id="total-amount">0</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Payment Action -->
+                    <div class="text-center bg-white p-6 md:p-10 rounded-3xl border-[3px] border-[#ee7d31]/30 shadow-xl relative overflow-hidden flex flex-col justify-center">
+                        <div class="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-[#c42329] to-[#ee7d31]"></div>
+                        
+                        <h3 class="font-black text-slate-900 mb-2 text-xl md:text-2xl">Scan to Pay via UPI</h3>
+                        <p class="text-sm md:text-base text-slate-500 mb-8 font-medium">Use GPay, PhonePe, or Paytm securely</p>
+                        
+                        <!-- DYNAMIC QR CODE -->
+                        <div class="w-48 h-48 md:w-60 md:h-60 bg-white mx-auto rounded-2xl p-4 shadow-lg border border-slate-100 mb-8 flex items-center justify-center relative">
+                            <img src="" id="dynamic-qr" alt="Payment QR Code" class="w-full h-full object-contain hidden">
+                            <div id="qr-loading" class="flex flex-col items-center justify-center">
+                                <div class="w-10 h-10 border-4 border-slate-200 border-t-[#c42329] rounded-full animate-spin mb-4"></div>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Generating...</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-xs md:text-sm text-slate-500 mb-5 font-medium bg-slate-50 py-3 rounded-lg border border-slate-100 px-2">
+                            Using a mobile device? Tap the button below to open your UPI app directly.
+                        </p>
+                        
+                        <!-- DYNAMIC DEEP LINK -->
+                        <a href="#" id="payment-link" class="block w-full bg-[#16a34a] text-white py-4 md:py-5 rounded-xl font-black text-lg md:text-xl hover:bg-[#15803d] transition-colors shadow-lg uppercase tracking-widest border-b-4 border-[#14532d] active:border-b-0 active:translate-y-1 mb-8">
+                            Pay ₹<span id="btn-total">0</span> Now
+                        </a>
+
+                        <!-- UPI REFERENCE INPUT FORM (OPTIONAL) -->
+                        <div class="pt-8 border-t-2 border-slate-100">
+                            <h4 class="font-black text-slate-900 mb-2 text-lg md:text-xl">Payment Confirmation</h4>
+                            <p class="text-xs md:text-sm text-slate-500 mb-4 leading-relaxed">
+                                Please enter your 12-digit UPI Transaction ID below. <br>
+                                <strong class="text-slate-700">If your payment failed</strong>, you can leave this blank and submit to save your registration details.
+                            </p>
+                            
+                            <form id="paymentConfirmForm" onsubmit="event.preventDefault(); submitFinalRegistration();">
+                                <input type="text" id="upiRef" class="w-full px-5 py-4 rounded-xl border-2 border-slate-200 focus:border-[#c42329] focus:ring-4 focus:ring-[#c42329]/10 outline-none transition-all bg-slate-50 text-base text-slate-800 font-bold tracking-widest text-center mb-4 uppercase placeholder-slate-400 placeholder-normal" placeholder="E.g. 325612345678 (Optional)">
+                                
+                                <button type="submit" id="submitBtn" class="w-full bg-[#0f172a] text-white py-4 md:py-5 rounded-xl font-black text-sm md:text-base hover:bg-[#c42329] transition-all duration-300 shadow-xl uppercase tracking-widest">
+                                    Complete Registration &rarr;
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- STEP 3: THANK YOU PAGE                     -->
+            <!-- ========================================== -->
+            <div id="step3" class="hidden text-center py-10 md:py-16">
+                <div class="w-24 h-24 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-md border-4 border-emerald-50">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 mb-4 tracking-tight">Registration Submitted!</h2>
+                <p class="text-slate-600 text-base md:text-lg font-medium mb-10">Thank you for registering for Rangilo Raas. Your details have been recorded securely.</p>
+                
+                <div class="bg-slate-50 p-6 md:p-8 rounded-3xl border border-slate-200 text-left mb-10 max-w-md mx-auto shadow-sm">
+                    <div class="flex justify-between items-center mb-4 border-b border-slate-200 pb-4">
+                        <p class="text-xs md:text-sm text-slate-500 font-bold uppercase tracking-widest">Name</p>
+                        <p id="success-name" class="font-bold text-slate-900"></p>
+                    </div>
+                    <div class="flex justify-between items-center mb-4 border-b border-slate-200 pb-4">
+                        <p class="text-xs md:text-sm text-slate-500 font-bold uppercase tracking-widest">Amount Paid</p>
+                        <p id="success-amount" class="font-black text-[#c42329] text-xl"></p>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <p class="text-xs md:text-sm text-slate-500 font-bold uppercase tracking-widest">Ref ID</p>
+                        <p id="success-ref" class="font-mono font-bold text-slate-900"></p>
+                    </div>
+                </div>
+                
+                <a href="/" class="inline-block bg-slate-900 text-white px-10 py-5 rounded-xl font-black uppercase tracking-widest hover:bg-[#c42329] transition-colors shadow-xl">Return to Home</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. CONFIGURATION
+        // ==========================================
+        const PRICES = { single: 299, couple: 499, kid: 0 };
+        const counts = { single: 0, couple: 0, kid: 0 };
+
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzrXIFn7ZDQE3IKg7TIOuPq2NSHbG-xSP_-IrodBTLEu3nEsZ7i8TVST_rIH6h1Bi6IRw/exec";
+
+        function updateCount(type, change) {
+            const newCount = counts[type] + change;
+            if (newCount >= 0 && newCount <= 10) { 
+                counts[type] = newCount;
+                document.getElementById(`count-${type}`).innerText = counts[type];
+                document.getElementById('error-msg').classList.add('hidden'); 
+            }
+        }
+
+        function calculateTotal() {
+            return (counts.couple * PRICES.couple) + (counts.single * PRICES.single) + (counts.kid * PRICES.kid);
+        }
+
+        // ==========================================
+        // 2. HANDLE STEP 1 SUBMIT (LOGIC ROUTING)
+        // ==========================================
+        function handleStep1Submit() {
+            const total = calculateTotal();
+            
+            if (counts.couple === 0 && counts.single === 0 && counts.kid === 0) {
+                document.getElementById('error-msg').classList.remove('hidden');
+                document.getElementById('error-msg').classList.add('flex');
+                return;
+            }
+
+            // Bypass payment if the total is 0 (i.e. only free kids passes selected)
+            if (total === 0) {
+                submitFreeRegistration();
+                return;
+            }
+
+            goToStep2(total);
+        }
+
+        // ==========================================
+        // 2A. GO TO PAYMENT SCREEN (STEP 2)
+        // ==========================================
+        function goToStep2(total) {
+            document.getElementById('summary-name').innerText = document.getElementById('fullName').value;
+            
+            let ticketHtml = '';
+            if(counts.single > 0) ticketHtml += `
+                <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                    <span class="flex items-center gap-3 font-bold text-slate-700"><span class="w-2 h-2 rounded-full bg-[#c42329]"></span> Single Pass (x${counts.single})</span> 
+                    <span class="font-black text-slate-900 text-lg">₹${counts.single * PRICES.single}</span>
+                </div>`;
+            if(counts.couple > 0) ticketHtml += `
+                <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                    <span class="flex items-center gap-3 font-bold text-slate-700"><span class="w-2 h-2 rounded-full bg-[#ee7d31]"></span> Couple Pass (x${counts.couple})</span> 
+                    <span class="font-black text-slate-900 text-lg">₹${counts.couple * PRICES.couple}</span>
+                </div>`;
+            if(counts.kid > 0) ticketHtml += `
+                <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-emerald-100 shadow-sm">
+                    <span class="flex items-center gap-3 font-bold text-slate-700"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Kids Pass (x${counts.kid})</span> 
+                    <span class="font-black text-emerald-600 text-lg uppercase tracking-widest">Free</span>
+                </div>`;
+            
+            document.getElementById('summary-tickets').innerHTML = ticketHtml;
+            document.getElementById('total-amount').innerText = total;
+            document.getElementById('btn-total').innerText = total;
+
+            // Generate UPI Link & QR
+            const upiId = "msfuturefrontierseducationaltrust.eazypay@icici"; 
+            const payeeName = encodeURIComponent("MS Future Frontiers Educational Trust"); 
+            const orderId = "DND" + new Date().getTime(); 
+            
+            let upiUri = `upi://pay?pa=${upiId}&pn=${payeeName}&mc=8299&cu=INR&tn=Dandiya%20Passes%20${orderId}`;
+            if (total > 0) upiUri += `&am=${total}`;
+
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(upiUri)}`;
+            const qrImage = document.getElementById('dynamic-qr');
+            qrImage.src = qrUrl;
+            
+            qrImage.onload = function() {
+                document.getElementById('qr-loading').classList.add('hidden');
+                qrImage.classList.remove('hidden');
+            };
+            
+            document.getElementById('payment-link').href = upiUri;
+
+            // UI Transitions
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            
+            document.getElementById('progress-bar').classList.replace('w-[50%]', 'w-[100%]');
+            const s2Ind = document.getElementById('step2-indicator');
+            s2Ind.classList.remove('bg-white', 'border-4', 'border-slate-100', 'text-slate-400');
+            s2Ind.classList.add('bg-[#c42329]', 'text-white', 'border-0');
+            
+            document.getElementById('form-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ==========================================
+        // 2B. BYPASS PAYMENT FOR FREE PASSES (100% KIDS)
+        // ==========================================
+        function submitFreeRegistration() {
+            const btn = document.getElementById('step1SubmitBtn');
+            const originalBtnText = btn.innerHTML;
+            btn.innerHTML = "Processing Registration...";
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+            btn.disabled = true;
+
+            const name = document.getElementById('fullName').value;
+            const phone = document.getElementById('mobile').value;
+            const email = document.getElementById('email').value;
+            const studentInfo = document.getElementById('studentDetails').value;
+            
+            const upiRef = "FREE PASS"; 
+            const total = 0;
+
+            const formData = new FormData();
+            formData.append("name", name);
+            formData.append("phone", phone);
+            formData.append("email", email);
+            formData.append("studentInfo", studentInfo);
+            formData.append("singlePass", counts.single);
+            formData.append("couplePass", counts.couple);
+            formData.append("kidsPass", counts.kid);
+            formData.append("totalAmount", total);
+            formData.append("upiRef", upiRef);
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                redirect: "follow", 
+                body: formData
+            }).then(() => {
+                showThankYouScreen(name, total, upiRef);
+            }).catch(err => {
+                showThankYouScreen(name, total, upiRef);
+            }).finally(() => {
+                btn.innerHTML = originalBtnText;
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                btn.disabled = false;
+            });
+        }
+
+        // ==========================================
+        // 3. FINAL SUBMIT TO GOOGLE SHEETS & THANK YOU
+        // ==========================================
+        function submitFinalRegistration() {
+            const upiRefField = document.getElementById('upiRef');
+            const upiRef = upiRefField.value.trim();
+
+            const btn = document.getElementById('submitBtn');
+            const originalBtnText = btn.innerHTML;
+            btn.innerHTML = "Processing... Please wait";
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+            btn.disabled = true;
+
+            const name = document.getElementById('fullName').value;
+            const phone = document.getElementById('mobile').value;
+            const email = document.getElementById('email').value;
+            const studentInfo = document.getElementById('studentDetails').value;
+            
+            // If the user submits without a reference ID, record the amount as 0 in the sheet
+            const totalPaid = upiRef ? calculateTotal() : 0;
+
+            const formData = new FormData();
+            formData.append("name", name);
+            formData.append("phone", phone);
+            formData.append("email", email);
+            formData.append("studentInfo", studentInfo);
+            formData.append("singlePass", counts.single);
+            formData.append("couplePass", counts.couple);
+            formData.append("kidsPass", counts.kid);
+            formData.append("totalAmount", totalPaid);
+            formData.append("upiRef", upiRef || "PENDING"); 
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                redirect: "follow",
+                body: formData
+            }).then(() => {
+                showThankYouScreen(name, totalPaid, upiRef || "PENDING");
+            }).catch(err => {
+                console.error("Error submitting to Google Sheets:", err);
+                showThankYouScreen(name, totalPaid, upiRef || "PENDING");
+            }).finally(() => {
+                btn.innerHTML = originalBtnText;
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                btn.disabled = false;
+            });
+        }
+
+        function showThankYouScreen(name, total, upiRef) {
+            document.getElementById('success-name').innerText = name;
+            
+            // Display logic for the receipt amount based on what they paid
+            if (total === 0 && upiRef === "FREE PASS") {
+                document.getElementById('success-amount').innerText = "FREE";
+            } else if (total === 0) {
+                document.getElementById('success-amount').innerText = "₹0 (Pending)";
+            } else {
+                document.getElementById('success-amount').innerText = "₹" + total;
+            }
+
+            document.getElementById('success-ref').innerText = upiRef ? upiRef.toUpperCase() : "PENDING";
+
+            // Hide previous steps
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.add('hidden');
+            
+            // Show Success
+            document.getElementById('step3').classList.remove('hidden');
+            document.getElementById('progress-container').classList.add('hidden'); 
+
+            document.getElementById('form-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function goToStep1() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+            
+            document.getElementById('progress-bar').classList.replace('w-[100%]', 'w-[50%]');
+            const s2Ind = document.getElementById('step2-indicator');
+            s2Ind.classList.remove('bg-[#c42329]', 'text-white', 'border-0');
+            s2Ind.classList.add('bg-white', 'border-4', 'border-slate-100', 'text-slate-400');
+            
+            document.getElementById('dynamic-qr').classList.add('hidden');
+            document.getElementById('qr-loading').classList.remove('hidden');
+            
+            document.getElementById('form-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+    <script src="js/floating-contact.js?v=2.0" defer></script>
+</body>
+</html>

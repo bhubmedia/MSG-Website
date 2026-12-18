@@ -1,0 +1,70 @@
+# Meridian School - Apache config (cPanel/shared hosting)
+
+# The home page is index.html (served for "/")
+DirectoryIndex index.html
+
+# The old home page address now redirects to the site root (keeps old links and Google working)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^Landing-page\.html$ / [R=301,L]
+
+    # /index.html shows as just the domain name
+    RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+    RewriteRule ^index\.html$ / [R=301,L]
+
+    # ---- SEO-friendly page addresses -------------------------------------------------
+    # 1) Old .html address (bookmarks, Google, old links) -> new address, 301. Any ?query is kept (e.g. ?blog=...).
+    RewriteCond %{THE_REQUEST} \s/About-us\.html[\s?] [NC]
+    RewriteRule ^About-us\.html$ /about-meridian-schools-hyderabad [NC,R=301,L]
+    RewriteCond %{THE_REQUEST} \s/Academics\.html[\s?] [NC]
+    RewriteRule ^Academics\.html$ /cbse-ib-cambridge-schools-curriculum [NC,R=301,L]
+    RewriteCond %{THE_REQUEST} \s/Campus-life\.html[\s?] [NC]
+    RewriteRule ^Campus-life\.html$ /school-campus-life-activities-hyderabad [NC,R=301,L]
+    RewriteCond %{THE_REQUEST} \s/Career-Launchpad\.html[\s?] [NC]
+    RewriteRule ^Career-Launchpad\.html$ /school-career-guidance-university-preparation [NC,R=301,L]
+    RewriteCond %{THE_REQUEST} \s/News-Update\.html[\s?] [NC]
+    RewriteRule ^News-Update\.html$ /meridian-school-news-events-updates [NC,R=301,L]
+    RewriteCond %{THE_REQUEST} \s/Banjara-hills\.html[\s?] [NC]
+    RewriteRule ^Banjara-hills\.html$ /ib-cbse-cambridge-school-banjara-hills [NC,R=301,L]
+    RewriteCond %{THE_REQUEST} \s/Madhapur\.html[\s?] [NC]
+    RewriteRule ^Madhapur\.html$ /ib-cbse-cambridge-school-madhapur [NC,R=301,L]
+    RewriteCond %{THE_REQUEST} \s/Kukatpally\.html[\s?] [NC]
+    RewriteRule ^Kukatpally\.html$ /cbse-school-kukatpally-hyderabad [NC,R=301,L]
+
+    # 2) A trailing slash is removed, so relative image/script paths on the page keep working
+    RewriteRule ^(about-meridian-schools-hyderabad|cbse-ib-cambridge-schools-curriculum|school-campus-life-activities-hyderabad|school-career-guidance-university-preparation|meridian-school-news-events-updates|ib-cbse-cambridge-school-banjara-hills|ib-cbse-cambridge-school-madhapur|cbse-school-kukatpally-hyderabad)/$ /$1 [R=301,L]
+
+    # 3) The new address is served from the real page file (the address in the browser does not change)
+    RewriteRule ^about-meridian-schools-hyderabad$ About-us.html [L]
+    RewriteRule ^cbse-ib-cambridge-schools-curriculum$ Academics.html [L]
+    RewriteRule ^school-campus-life-activities-hyderabad$ Campus-life.html [L]
+    RewriteRule ^school-career-guidance-university-preparation$ Career-Launchpad.html [L]
+    RewriteRule ^meridian-school-news-events-updates$ News-Update.html [L]
+    RewriteRule ^ib-cbse-cambridge-school-banjara-hills$ Banjara-hills.html [L]
+    RewriteRule ^ib-cbse-cambridge-school-madhapur$ Madhapur.html [L]
+    RewriteRule ^cbse-school-kukatpally-hyderabad$ Kukatpally.html [L]
+    # ----------------------------------------------------------------------------------
+</IfModule>
+
+# Branded 404 (404.html uses root-absolute asset paths so it works at any URL depth)
+ErrorDocument 404 /404.html
+
+Options -Indexes
+
+# Internal/working files that must not be served publicly
+<FilesMatch "^(header\.html|l\.html|meridian-landingpage\.html|meridian-wireframe-design\.html|README\.md|\.ftpquota)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82___lsphp .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
